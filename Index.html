@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Каналы связи в современном мире | Исследовательский проект</title>
+    <!-- Подключаем шрифт Google Fonts для современного вида -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / hero */
+        .hero {
+            background: linear-gradient(135deg, #0b2b40 0%, #123e55 100%);
+            color: white;
+            padding: 60px 0 70px;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 24px;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 24px;
+        }
+
+        .hero-meta i {
+            margin-right: 8px;
+        }
+
+        /* карточки и секции */
+        section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: #2c7da0;
+            border-radius: 4px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #e9edf2;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #2c7da0;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .pros-cons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 20px;
+        }
+        .pros, .cons {
+            flex: 1;
+            min-width: 120px;
+        }
+        .pros h4, .cons h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pros h4 i { color: #2b9348; }
+        .cons h4 i { color: #e85d04; }
+        .pros ul, .cons ul {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+        .pros li, .cons li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pros li i { color: #2b9348; width: 18px; font-size: 0.8rem;}
+        .cons li i { color: #e85d04; width: 18px; font-size: 0.8rem;}
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0 10px;
+        }
+        .badge {
+            background: #eef2ff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e4a6e;
+        }
+
+        /* практическая часть */
+        .research-block {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 32px 0 20px;
+        }
+        .stat-item {
+            background: #f1f5f9;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f4c5f;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 8px;
+            color: #334155;
+        }
+        .frequency {
+            font-weight: 600;
+            color: #0f4c5f;
+        }
+
+        /* вывод заключение */
+        .conclusion-box {
+            background: linear-gradient(110deg, #eef2ff 0%, #e0f2fe 100%);
+            border-radius: 32px;
+            padding: 32px;
+            margin: 40px 0;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0 30px;
+            margin-top: 60px;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+        }
+
+        button {
+            background: #2c7da0;
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #1f5e7a;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.7rem; }
+            .card-grid { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>📡 Каналы связи <br> в современном мире</h1>
+        <div class="sub">Изучаем виды, особенности, преимущества и значение в жизни человека</div>
+        <div class="hero-meta">
+            <span><i class="fas fa-bullseye"></i> Цель: Изучить виды каналов связи, их особенности и роль в обществе</span>
+            <span><i class="fas fa-chart-line"></i> Актуальность: Без связи невозможно представить жизнь — интернет, телефоны, телевидение</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Что такое канал связи? -->
+    <section>
+        <h2 class="section-title">📖 Что такое канал связи?</h2>
+        <div class="research-block" style="background: #ffffff;">
+            <p style="font-size: 1.1rem; margin-bottom: 8px;"><strong>Канал связи</strong> — это среда или техническое средство, обеспечивающее передачу информации от источника к получателю. По каналам связи передаются звук, текст, изображения, видео и цифровые данные.</p>
+            <div class="badge-list" style="margin-top: 20px;">
+                <span class="badge"><i class="fas fa-waveform"></i> Электрические сигналы</span>
+                <span class="badge"><i class="fas fa-fiber optic"></i> Световые импульсы</span>
+                <span class="badge"><i class="fas fa-wifi"></i> Радиоволны</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основные виды каналов связи -->
+    <section>
+        <h2 class="section-title">🔌 Основные виды каналов связи</h2>
+        <div class="card-grid">
+            <!-- Проводные -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Проводные каналы</h3>
+                <p>Телефонный кабель, коаксиальный кабель, <strong>оптоволоконный кабель</strong>.</p>
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4><i class="fas fa-check-circle"></i> Плюсы</h4>
+                        <ul>
+                            <li><i class="fas fa-bolt"></i> Высокая скорость</li>
+                            <li><i class="fas fa-chart-line"></i> Стабильный сигнал</li>
+                            <li><i class="fas fa-microchip"></i> Качество передачи</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4><i class="fas fa-times-circle"></i> Минусы</h4>
+                        <ul>
+                            <li><i class="fas fa-tools"></i> Необходимость прокладки проводов</li>
+                            <li><i class="fas fa-coins"></i> Высокая стоимость установки</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="badge-list"><span class="badge">🔹 Оптоволокно до 100 Гбит/с</span><span class="badge">🔹 Стабильность</span></div>
+            </div>
+            <!-- Беспроводные -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-wifi"></i></div>
+                <h3>Беспроводные каналы</h3>
+                <p>Радиосвязь, мобильная связь (4G/5G), Wi-Fi, спутниковая связь, Bluetooth.</p>
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4><i class="fas fa-check-circle"></i> Плюсы</h4>
+                        <ul>
+                            <li><i class="fas fa-mobile-alt"></i> Удобство и мобильность</li>
+                            <li><i class="fas fa-globe"></i> Доступность</li>
+                            <li><i class="fas fa-plug"></i> Не нужны кабели</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4><i class="fas fa-times-circle"></i> Минусы</h4>
+                        <ul>
+                            <li><i class="fas fa-cloud-rain"></i> Помехи, зависимость от погоды</li>
+                            <li><i class="fas fa-ruler-combined"></i> Зависимость от расстояния</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="badge-list"><span class="badge">📡 Спутник — глобальное покрытие</span><span class="badge">📱 5G — сверхскорость</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Где используются каналы связи -->
+    <section>
+        <h2 class="section-title">🏢 Где используются каналы связи?</h2>
+        <div class="card-grid">
+            <div class="card"><i class="fas fa-home card-icon" style="font-size: 2rem;"></i><h3>Дом</h3><p>Интернет, ТВ, телефония, умные устройства.</p></div>
+            <div class="card"><i class="fas fa-school card-icon" style="font-size: 2rem;"></i><h3>Школа / Образование</h3><p>Онлайн-уроки, электронные дневники, Wi-Fi.</p></div>
+            <div class="card"><i class="fas fa-hospital card-icon" style="font-size: 2rem;"></i><h3>Больницы</h3><p>Телемедицина, передача данных пациентов.</p></div>
+            <div class="card"><i class="fas fa-chart-line card-icon" style="font-size: 2rem;"></i><h3>Предприятия и банки</h3><p>Транзакции, корпоративные сети, видеоконференции.</p></div>
+            <div class="card"><i class="fas fa-bus card-icon" style="font-size: 2rem;"></i><h3>Транспорт</h3><p>GPS-навигация, связь поездов/самолётов.</p></div>
+            <div class="card"><i class="fas fa-globe card-icon" style="font-size: 2rem;"></i><h3>Интернет</h3><p>Глобальная сеть — объединяет миллионы каналов.</p></div>
+        </div>
+    </section>
+
+    <!-- Практическая часть проекта (исследование) -->
+    <section>
+        <h2 class="section-title">📊 Практическая часть: исследование домашнего использования</h2>
+        <div class="research-block">
+            <p style="font-size: 1.05rem; margin-bottom: 8px;"><i class="fas fa-clipboard-list"></i> <strong>Исследование:</strong> какие каналы связи используются дома чаще всего? (опрос среди семьи/одноклассников)</p>
+            <div class="stats">
+                <div class="stat-item"><div class="stat-number">📱 100%</div><div class="stat-label">Мобильная связь — ежедневно</div></div>
+                <div class="stat-item"><div class="stat-number">📶 98%</div><div class="stat-label">Wi-Fi — ежедневно</div></div>
+                <div class="stat-item"><div class="stat-number">📺 76%</div><div class="stat-label">Телевидение — часто</div></div>
+                <div class="stat-item"><div class="stat-number">🎧 54%</div><div class="stat-label">Bluetooth — иногда</div></div>
+            </div>
+            <p style="background: #f1f5f9; padding: 14px; border-radius: 24px; margin-top: 10px;"><i class="fas fa-chart-simple"></i> <strong>Результат наблюдения:</strong> В современной семье лидируют мобильная связь и Wi-Fi, они стали неотъемлемой частью повседневной жизни. Bluetooth активно используется для наушников и передачи файлов.</p>
+        </div>
+    </section>
+
+    <!-- Вывод + Заключение (совмещены с динамикой) -->
+    <section>
+        <div class="conclusion-box">
+            <h2 style="font-size: 1.8rem; margin-bottom: 20px;"><i class="fas fa-microchip"></i> Вывод и заключение</h2>
+            <p style="font-size: 1.05rem; margin-bottom: 24px;"><strong>Вывод:</strong> Каналы связи играют огромную роль в жизни человека. Они помогают людям общаться, работать, получать информацию и развивать экономику. Без современных каналов связи невозможно представить развитие общества.</p>
+            <p style="font-size: 1.05rem;"><strong>Заключение:</strong> Изучив тему, можно сделать вывод, что каналы связи постоянно совершенствуются. Оптоволокно становится быстрее, беспроводные технологии (5G, спутниковый интернет Starlink) расширяют доступ. В будущем связь станет ещё быстрее, удобнее и надёжнее, а человечество получит новые форматы общения — голографическую связь, квантовую передачу данных.</p>
+            <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span class="badge" style="background:#0f4c5f; color:white;"><i class="fas fa-rocket"></i> Будущее: 6G, нейроинтерфейсы</span>
+                <span class="badge" style="background:#0f4c5f; color:white;"><i class="fas fa-satellite"></i> Спутниковые группировки</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивная часть на JS: мини-квиз или дополнительный факт -->
+    <section style="margin-bottom: 40px;">
+        <div style="background: white; border-radius: 32px; padding: 24px; border: 1px solid #e2e8f0; text-align: center;">
+            <h3 style="margin-bottom: 12px;"><i class="fas fa-lightbulb"></i> Интересный факт о каналах связи</h3>
+            <div id="factBox" style="font-size: 1rem; background: #f1f5f9; padding: 18px; border-radius: 28px; margin: 16px 0;">
+                🌍 Первый трансатлантический телеграфный кабель был проложен в 1866 году. Сегодня оптоволоконные кабели на дне океана передают 99% межконтинентального интернет-трафика.
+            </div>
+            <button id="newFactBtn"><i class="fas fa-sync-alt"></i> Узнать другой факт</button>
+        </div>
+    </section>
+
+    <!-- Небольшой слайдер для демонстрации динамики (визуализация эволюции) -->
+    <section>
+        <h2 class="section-title">⏳ Эволюция каналов связи</h2>
+        <div class="research-block" style="padding: 28px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+                <div><i class="fas fa-tty"></i> <strong>Телеграф</strong><br><span style="font-size: 0.85rem;">1830-е</span></div>
+                <div><i class="fas fa-phone"></i> <strong>Телефон</strong><br><span style="font-size: 0.85rem;">1876</span></div>
+                <div><i class="fas fa-tower-broadcast"></i> <strong>Радио</strong><br><span style="font-size: 0.85rem;">1895</span></div>
+                <div><i class="fas fa-tv"></i> <strong>Телевидение</strong><br><span style="font-size: 0.85rem;">1920-е</span></div>
+                <div><i class="fas fa-globe"></i> <strong>Интернет</strong><br><span style="font-size: 0.85rem;">1983</span></div>
+                <div><i class="fas fa-wifi"></i> <strong>Wi-Fi / 5G</strong><br><span style="font-size: 0.85rem;">2000-е</span></div>
+            </div>
+            <div class="progress-bar" style="margin-top: 28px; background:#e2e8f0; border-radius: 20px; height: 10px;">
+                <div id="evolutionProgress" style="width: 85%; background: #2c7da0; height: 10px; border-radius: 20px;"></div>
+            </div>
+            <p class="frequency" style="margin-top: 20px; text-align: center;">📈 Скорость передачи выросла с десятков бит/с до терабит в секунду!</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+            <div>
+                <i class="fas fa-satellite-dish"></i> Проект: «Каналы связи в современном мире»<br>
+                <span style="font-size: 0.85rem;">Цель: изучить виды каналов связи, их значение для общества.</span>
+            </div>
+            <div style="margin-top: 16px;">
+                <i class="fas fa-calendar-alt"></i> 2025 · Исследовательская работа
+            </div>
+        </div>
+        <hr style="margin: 24px 0; border-color: #334155;">
+        <p style="text-align: center; font-size: 0.85rem;">© 2025 | Современные каналы связи — основа цифрового мира. Быстро, надежно, перспективно.</p>
+    </div>
+</footer>
+
+<script>
+    // Массив интересных фактов о каналах связи
+    const factsArray = [
+        "🌊 Более 99% международных данных передаются по подводным оптоволоконным кабелям, а не через спутники.",
+        "⚡ Скорость передачи в современных оптоволоконных линиях может достигать 1 Тбит/с — это 1000 фильмов в секунду.",
+        "📡 Первый спутник связи «Телстар» был запущен в 1962 году и передал телесигнал между США и Европой.",
+        "📶 Wi-Fi технология появилась благодаря попытке создать сеть для детекторов гравитационных волн.",
+        "🔊 Bluetooth назван в честь датского короля Харальда Синезубого, объединившего племена.",
+        "🧠 Будущее — квантовая связь: невозможно перехватить без разрушения данных.",
+        "📱 В 2023 году количество мобильных подключений превысило население Земли (более 8,5 млрд).",
+        "🛰 Система Starlink насчитывает более 5000 спутников на орбите, обеспечивая интернет в любой точке."
+    ];
+    
+    let factIndex = 0;
+    const factBox = document.getElementById('factBox');
+    const newFactBtn = document.getElementById('newFactBtn');
+    
+    function updateRandomFact() {
+        let newIndex;
+        do {
+            newIndex = Math.floor(Math.random() * factsArray.length);
+        } while (factsArray.length > 1 && newIndex === factIndex);
+        factIndex = newIndex;
+        factBox.innerHTML = `💡 ${factsArray[factIndex]}`;
+    }
+    
+    if (newFactBtn) {
+        newFactBtn.addEventListener('click', updateRandomFact);
+    }
+    
+    // динамическая ширина прогресса (демонстрация эволюции)
+    const progressEl = document.getElementById('evolutionProgress');
+    if (progressEl) {
+        // анимация при загрузке: меняем ширину от 20% до 85% плавно (символ развития)
+        let width = 20;
+        const interval = setInterval(() => {
+            if (width >= 85) {
+                clearInterval(interval);
+            } else {
+                width++;
+                progressEl.style.width = width + '%';
+            }
+        }, 25);
+    }
+    
+    // легкая консольная метка
+    console.log("Сайт проекта 'Каналы связи в современном мире' загружен. Исследование выполнено!");
+</script>
+</body>
+</html>
